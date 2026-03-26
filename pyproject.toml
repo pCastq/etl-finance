@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools >= 68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quickdataloader"
+version = "0.1.0"
+description = "ETL microservice for updating stock portfolio prices from Yahoo Finance"
+requires-python = ">= 3.10"
+dependencies = [
+    "pandas >= 2.0",
+    "openpyxl >= 3.1",
+    "yfinance >= 0.2.30",
+    "click >= 8.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov"]
+
+[project.scripts]
+quickdataloader = "quickdataloader.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
